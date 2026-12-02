@@ -1,0 +1,8 @@
+{
+  "title": "Runtime Reachability of Security Repairs in PyPI: Research Data and Verification Artifacts",
+  "description": "<p>Research data and verification software for a study of runtime reachability of security repairs in PyPI. The artifact contains the original reconstruction program, archived records for 3,705 repair events, compact release metadata and offline programs for release-level replay, distribution-file checks, lifecycle follow-up, advisory publication sensitivity and mechanism coding. The frozen replay uses the archived event identities and project metadata retrieved on October 30, 2026. See the repository documentation for the data licenses and reproduction scope.</p>",
+  "creators": [{"name": "Lee, Moon Hwan", "affiliation": "RISU Institute"}],
+  "license": "mit",
+  "upload_type": "software",
+  "keywords": ["PyPI", "Python", "software security", "vulnerability remediation", "dependency management", "reproducibility"]
+}

@@ -1,0 +1,26 @@
+{
+  "active_pysec_records": 7452,
+  "advisory_database_commit": "057d42b490eca0a5b406dae0ab7bcc84fb5086b0",
+  "censored_runtime_pairs": 63,
+  "classifier_corroborated_fraction_of_stranding": 0.6923076923076923,
+  "classifier_corroborated_frontiers": 36,
+  "classifier_corroborated_rate": 0.009716599190283401,
+  "definition": {
+    "event_time": "later of predecessor and first-safe successor upload timestamps",
+    "recovery": "first later non-vulnerable stable upgrade candidate admitting that minor",
+    "safe_path": "union of all non-vulnerable stable upgrade candidates >= predecessor already uploaded by event_time",
+    "stranding": "a Python minor admitted by predecessor and upstream-supported at event_time is admitted by no safe upgrade candidate at event_time",
+    "transition": "adjacent stable PyPI versions in canonical PEP 440 order where advisory state changes affected->unaffected and at least one explicit ECOSYSTEM fixed boundary lies in (predecessor, secure]"
+  },
+  "generated_at": "2026-10-05T04:01:24.378361+00:00",
+  "lost_runtime_pairs": 68,
+  "operational_stranding_frontiers": 52,
+  "operational_stranding_rate": 0.014035087719298246,
+  "pypi_fetch_errors": 19,
+  "pypi_packages": 1552,
+  "raw_exact_transitions": 9284,
+  "recovered_runtime_pairs": 5,
+  "recovery_delay_max_days": 317,
+  "recovery_delay_median_days": 169,
+  "unique_exact_repair_frontiers": 3705
+}

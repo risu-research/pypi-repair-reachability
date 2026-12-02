@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this artifact, please cite the version-specific archived release."
+title: "Runtime Reachability of Security Repairs in PyPI: Research Data and Verification Artifacts"
+authors:
+  - family-names: Lee
+    given-names: Moon Hwan
+    affiliation: RISU Institute
+version: 1.0.0
+repository-code: https://github.com/risu-research/pypi-repair-reachability
+license: MIT
+type: software

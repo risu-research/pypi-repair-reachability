@@ -1,0 +1,40 @@
+{
+  "evaluable_loss_events": 52,
+  "events_missing_predecessor_requirements": 1095,
+  "events_missing_safe_requirements": 1068,
+  "evaluable_patch_sensitive_events": 106,
+  "pyarrow_first_eligible_file_hours": 24.190234642777778,
+  "guarddog_supported_followup_days": 1060.32616,
+  "bbot_recovery_release": "3.0.0",
+  "vyper_recovery_release": "0.3.2",
+  "reported_recovery_delays_days": [
+    21,
+    154,
+    169,
+    196,
+    317
+  ],
+  "strict_24h_cases": [
+    [
+      "pyarrow",
+      "16.1.0",
+      "3.9"
+    ],
+    [
+      "tensorflow",
+      "2.11.0",
+      "3.7"
+    ],
+    [
+      "tensorflow-cpu",
+      "2.11.0",
+      "3.7"
+    ]
+  ],
+  "conditional_24h_case": [
+    "owlmixin",
+    "1.2.0",
+    "2.7"
+  ],
+  "archived_404_advisory_rows": 30
+}

@@ -1,0 +1,102 @@
+{
+  "headline": {
+    "events": 3705,
+    "no_loss": 3653,
+    "loss_events": 52,
+    "corroborated_events": 36,
+    "loss_pairs": 68,
+    "corroborated_pairs": 39,
+    "empty_supported_predecessor": 19,
+    "packages": 1177,
+    "loss_packages": 48,
+    "corroborated_packages": 33,
+    "packages_by_loss_count": {
+      "1": 44,
+      "2": 4
+    },
+    "losses_per_event": {
+      "1": 41,
+      "2": 7,
+      "3": 3,
+      "4": 1
+    }
+  },
+  "file_table": {
+    "0": {
+      "evaluated": 3699,
+      "broad": 366,
+      "strict": 215,
+      "conditional": 134
+    },
+    "1": {
+      "evaluated": 3699,
+      "broad": 75,
+      "strict": 3,
+      "conditional": 5
+    },
+    "24": {
+      "evaluated": 3699,
+      "broad": 73,
+      "strict": 3,
+      "conditional": 1
+    }
+  },
+  "eol_endpoints": {
+    "upstream_EOL": 35,
+    "observed_recovery": 1,
+    "archive_snapshot_proxy": 3
+  },
+  "publication_table": {
+    "early": {
+      "status": {
+        "runtime_EOL_before_actionable_date": 21,
+        "still_closed_and_supported": 45,
+        "reopened_by_actionable_date": 2
+      },
+      "events": 29,
+      "corroborated": 20,
+      "remaining_over_365": 26
+    },
+    "late": {
+      "status": {
+        "runtime_EOL_before_actionable_date": 25,
+        "still_closed_and_supported": 40,
+        "reopened_by_actionable_date": 3
+      },
+      "events": 27,
+      "corroborated": 19,
+      "remaining_over_365": 22
+    }
+  },
+  "mechanism_table": {
+    "Leading-component change with floor exclusion": 11,
+    "Within-series floor exclusion": 22,
+    "Upper-bound-caused runtime loss": 1,
+    "No contemporaneous stable backport": 1,
+    "Both floor- and ceiling-caused loss": 1
+  },
+  "replay_events_matched": 3701,
+  "reference_row_hashes_match": {
+    "strict_rows": true,
+    "mechanism_rows": true,
+    "broad_rows": true,
+    "patch_events": true,
+    "eol_rows": true,
+    "publication_pairs": true,
+    "publication_events": true,
+    "archived_pairs": true,
+    "patch_evidence_multiset": true
+  },
+  "patch_audit": {
+    "original_frontiers": 3705,
+    "original_3705_frontiers_with_ambiguous_file_minors": 106,
+    "frontiers_with_available_metadata": 3704,
+    "frontiers_with_no_project_metadata": 1,
+    "frontiers_with_missing_release_records": 5,
+    "distinct_ambiguous_file_minor_tuples": 660,
+    "distinct_ambiguous_project_release_minor_tuples": 189,
+    "file_minor_instances_across_frontiers": 682,
+    "specifier_parse_errors": {},
+    "notice": "File-level proxy for potential patch-sensitive minors based on available current release-file record at A5b event times; original A5b excluded-count is not logged. Not identical to original release-level patch-sensitive exclusions."
+  }
+}

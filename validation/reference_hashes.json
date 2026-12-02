@@ -1,0 +1,11 @@
+{
+  "strict_rows": "6f61fcac67a474b89759c0783b9cddc1b8d685787fb56a870009cc7e8ae075d7",
+  "mechanism_rows": "e730c0bc37e325c7ea48bd035619463359c2c9e08a16ec5e8dc662827f01cf85",
+  "broad_rows": "6c4bf32f37316510d24c5837a30d85d8e501d3ef9da110dad25a5760ee23e17d",
+  "patch_events": "a9b7a1e6601d9a9fda88686d4a4e9d7c13f70948a097541d7ad1eaf40e3eae03",
+  "eol_rows": "93b0b7640c0f5e4eb9e310e57ecdcc1558ef46a9e95c6094865c709c00897e36",
+  "publication_pairs": "42f2bbc7dc3dd5636f9593e34b6d543432ccc79fa74ec734b0a82d8f1dc2fd87",
+  "publication_events": "19412327ac0df6cd99d0f633fffc467f34bd39736edcced677d56385a7e375e3",
+  "archived_pairs": "2fb661f51b5ad09fb04cedc1ecf0756e0ef22136f59b5e9249329de8abd84573",
+  "patch_evidence_multiset": "37ca4dd2d8c00cb2aad6541f9aed2577f24aed1c7d59fc2ea629016b2194d350"
+}

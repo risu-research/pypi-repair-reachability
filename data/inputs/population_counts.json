@@ -1,0 +1,13 @@
+{
+  "advisory_commit": "057d42b490eca0a5b406dae0ab7bcc84fb5086b0",
+  "population": {
+    "raw_pysec": 7723,
+    "withdrawn_removed": 271,
+    "active_pysec": 7452,
+    "pypi_packages": 1552,
+    "pypi_fetch_errors": 19,
+    "raw_exact_transitions": 9284,
+    "unique_exact_frontiers": 3705
+  },
+  "source": "Recorded population counts from the October 5 reconstruction."
+}
