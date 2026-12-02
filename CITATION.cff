@@ -5,7 +5,7 @@ authors:
   - family-names: Lee
     given-names: Moon Hwan
     affiliation: RISU Institute
-version: 1.0.0
+version: 1.1.0
 repository-code: https://github.com/risu-research/pypi-repair-reachability
 license: MIT
 type: software

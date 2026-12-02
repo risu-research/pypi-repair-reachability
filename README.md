@@ -6,7 +6,7 @@ A published security fix may leave users of a supported Python version without a
 
 ## Start here
 
-The package contains the original reconstruction program, the archived event records, a compact collection of PyPI release metadata and the programs used to verify the reported results. The default workflow runs offline after the Python dependencies are installed. Use Python 3.13.5 for the tested configuration.
+The package contains the original reconstruction program, the archived event records, a compact collection of PyPI release metadata and the programs used to verify the reported results. Version 1.1.0 adds the frozen advisory source audit and the Mistral exclusion sensitivity. The default workflow runs offline after the Python dependencies are installed. Use Python 3.13.5 for the tested configuration.
 
 ```sh
 python -m venv .venv
@@ -19,7 +19,7 @@ python code/run_all.py --output results
 
 On Windows, activate the environment with `.venv\Scripts\activate` in Command Prompt, or use `.venv\Scripts\python.exe` in place of `python`. Choose a new or empty output directory for each run. The verification raises an error if any reference comparison or numerical assertion fails. The input integrity check also runs automatically. Use a standard Python invocation without the `-O` flag.
 
-The results directory contains the event and runtime tables, file checks, follow-up tables, logs, `paper_checks.json` and `case_checks.json`. See [DATA_GUIDE.md](DATA_GUIDE.md) for the fields and the connection to the paper.
+The results directory contains the event and runtime tables, file checks, follow-up tables, logs, `paper_checks.json` and `case_checks.json`, together with the advisory audit in `advisory/`. See [DATA_GUIDE.md](DATA_GUIDE.md) for the fields and the connection to the paper.
 
 ## Main results
 
@@ -35,6 +35,8 @@ The results directory contains the event and runtime tables, file checks, follow
 | Corroborated pairs closed and supported at the archive cutoff | 3 |
 
 The later file audit covers 3,699 events. At 24 hours, 73 events show a broad additional file gap. Three meet the stricter predecessor eligibility criterion, including two TensorFlow-family events. A separate replay of the original release-level calculation agrees with all seven checked fields for 3,701 events, including every original loss event and pair.
+
+The frozen advisory projection covers all 7,723 PYSEC records and confirms the 7,452 active records, the 1,552 requested package names and the 9,284 linked source paths. One advisory contains multiple affected entries for the same PyPI package. Excluding its archived Mistral event leaves 52 losses among 3,704 events (1.40%) and 68 lost pairs.
 
 ## Reproduction scope
 

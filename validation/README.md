@@ -4,4 +4,4 @@ The release was tested with Python 3.13.5 and the package versions listed in `re
 
 `reference_hashes.json` records eight CSV fingerprints from the earlier analysis and one fingerprint of the patch evidence multiset. `expected_paper_checks.json` and `expected_case_checks.json` contain the numerical outputs of the release test. The default workflow checks all of these references. Its generated files and diagnostic logs are written outside the input data directory.
 
-The optional advisory checkout check requires a local copy of the public advisory repository at the frozen commit. The commit and its license were verified against GitHub. The complete checkout was unavailable in the test environment, so the optional source check remains separate from the tested offline workflow.
+Version 1.1.0 adds `expected_advisory_checks.json`, which records the summary and SHA-256 of the event-level source audit from the original upstream archive. The default workflow checks both references using the bundled projection. Passing the original source ZIP to `verify_affected_entries.py` also checks that the projection is identical.

@@ -29,6 +29,7 @@ run('reproduce_mechanism_coding.py','--frontiers',corrob,'--raw-json',RAW,'--out
 run('reproduce_eol_followup.py','--pairs',OUT/'archived/corroborated_runtime_pairs_followup_39.csv','--output',OUT/'eol')
 run('reproduce_publication_sensitivity.py','--events',events,'--pairs',OUT/'archived/runtime_loss_pairs_followup_68.csv','--dates',D/'inputs/publication_dates_97.tsv','--output',OUT/'publication')
 run('check_cases.py','--output',OUT,'--data',D)
+run('verify_affected_entries.py','--output',OUT/'advisory')
 # Compare both row-level fingerprints and paper-level counts.
 refs=J(ROOT/'validation/reference_hashes.json')
 files={'strict_rows':OUT/'strict/independent_runtime_pair_states.csv','mechanism_rows':OUT/'mechanism.csv','broad_rows':OUT/'broad/broad_replay.csv','patch_events':OUT/'patch/patch_sensitive_file_audit_3705.csv'}

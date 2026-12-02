@@ -1,0 +1,137 @@
+{
+  "source_audit_sha256": "6709283bb0e871a288c95c8f02c0b6fae987460a48fb317b961b9845d7209c24",
+  "summary": {
+    "advisory_archive_sha256": "536af6fc5c3a0e5a3a9767c404f067462c56b44fe8441f9eeb444adde441fc7f",
+    "affected_archived_events": [
+      {
+        "advisory": "PYSEC-2026-3486",
+        "affected_recoveries": {},
+        "archived_loss": "",
+        "entry_count": 2,
+        "key": [
+          "mistral",
+          "20.1.0",
+          "21.0.0",
+          "2025-10-01T10:47:51.911251+00:00"
+        ],
+        "matching_entries": [
+          0
+        ],
+        "removed_candidates": [
+          "21.0.0"
+        ],
+        "successor_affected": true
+      }
+    ],
+    "commit": "057d42b490eca0a5b406dae0ab7bcc84fb5086b0",
+    "exclusion_sensitivity": {
+      "events": 3704,
+      "loss_events": 52,
+      "loss_pairs": 68,
+      "loss_rate": 0.014038876889848811,
+      "nonempty_supported_predecessors": 3685
+    },
+    "linked_source_paths_matched": 9284,
+    "mistral_reconstruction": {
+      "oct30_retained_entry": [
+        {
+          "aliases": [
+            "CVE-2026-41283",
+            "GHSA-9hfw-w3f4-c4p8"
+          ],
+          "event_time": "2026-10-20T15:00:21.299760+00:00",
+          "group_id": "PYSEC-2026-3486",
+          "has_operational_stranding": false,
+          "lost_count": 0,
+          "lost_supported_set": "",
+          "matched_fixed": "20.1.1",
+          "package": "mistral",
+          "package_norm": "mistral",
+          "pred_runtime_set": "3.8;3.9;3.10;3.11;3.12;3.13;3.14",
+          "predecessor": "20.1.0",
+          "predecessor_upload": "2025-08-25T14:55:36.127033+00:00",
+          "recovery": {},
+          "safe_candidates_at_event": "20.2.0;21.0.0;22.0.0;23.0.0;2015.1.0",
+          "safe_union_runtime_set": "2.7;3.0;3.1;3.2;3.3;3.4;3.5;3.6;3.7;3.8;3.9;3.10;3.11;3.12;3.13;3.14",
+          "secure_release": "20.2.0",
+          "secure_upload": "2026-10-20T15:00:21.299760+00:00",
+          "source_path": "vulns/mistral/PYSEC-2026-3486.yaml",
+          "supported_pred_set": "3.11;3.12;3.13;3.14"
+        }
+      ],
+      "oct30_retained_union": [
+        {
+          "aliases": [
+            "CVE-2026-41283",
+            "GHSA-9hfw-w3f4-c4p8"
+          ],
+          "event_time": "2026-10-20T15:00:21.299760+00:00",
+          "group_id": "PYSEC-2026-3486",
+          "has_operational_stranding": false,
+          "lost_count": 0,
+          "lost_supported_set": "",
+          "matched_fixed": "20.1.1",
+          "package": "mistral",
+          "package_norm": "mistral",
+          "pred_runtime_set": "3.8;3.9;3.10;3.11;3.12;3.13;3.14",
+          "predecessor": "20.1.0",
+          "predecessor_upload": "2025-08-25T14:55:36.127033+00:00",
+          "recovery": {},
+          "safe_candidates_at_event": "20.2.0;23.0.0;2015.1.0",
+          "safe_union_runtime_set": "2.7;3.0;3.1;3.2;3.3;3.4;3.5;3.6;3.7;3.8;3.9;3.10;3.11;3.12;3.13;3.14",
+          "secure_release": "20.2.0",
+          "secure_upload": "2026-10-20T15:00:21.299760+00:00",
+          "source_path": "vulns/mistral/PYSEC-2026-3486.yaml",
+          "supported_pred_set": "3.11;3.12;3.13;3.14"
+        }
+      ],
+      "oct5_time_filtered_entry": [
+        {
+          "aliases": [
+            "CVE-2026-41283",
+            "GHSA-9hfw-w3f4-c4p8"
+          ],
+          "event_time": "2025-10-01T10:47:51.911251+00:00",
+          "group_id": "PYSEC-2026-3486",
+          "has_operational_stranding": false,
+          "lost_count": 0,
+          "lost_supported_set": "",
+          "matched_fixed": "20.1.1",
+          "package": "mistral",
+          "package_norm": "mistral",
+          "pred_runtime_set": "3.8;3.9;3.10;3.11;3.12;3.13",
+          "predecessor": "20.1.0",
+          "predecessor_upload": "2025-08-25T14:55:36.127033+00:00",
+          "recovery": {},
+          "safe_candidates_at_event": "21.0.0;2015.1.0",
+          "safe_union_runtime_set": "2.7;3.0;3.1;3.2;3.3;3.4;3.5;3.6;3.7;3.8;3.9;3.10;3.11;3.12;3.13",
+          "secure_release": "21.0.0",
+          "secure_upload": "2025-10-01T10:47:51.911251+00:00",
+          "source_path": "vulns/mistral/PYSEC-2026-3486.yaml",
+          "supported_pred_set": "3.9;3.10;3.11;3.12;3.13"
+        }
+      ],
+      "oct5_time_filtered_union": []
+    },
+    "multi_entry_groups": [
+      [
+        "mistral",
+        "vulns/mistral/PYSEC-2026-3486.yaml",
+        2
+      ]
+    ],
+    "publication_dates_matched": 97,
+    "scope": "Original archive identities plus a paired Mistral reconstruction on retained October 30 metadata, with and without a file upload cutoff at the October 5 generation timestamp. The original October 5 live API responses remain a separate historical input.",
+    "selected_entry_matches": 3705,
+    "source_counts": {
+      "active": 7452,
+      "multi_entry_advisories": 1,
+      "multi_entry_groups": 1,
+      "normalized_packages": 1552,
+      "raw_package_names": 1552,
+      "withdrawn": 271,
+      "yaml": 7723
+    },
+    "unavailable_package_advisories_matched": 30
+  }
+}
