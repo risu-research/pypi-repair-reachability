@@ -1,0 +1,104 @@
+name: Verify and publish v1.0.0
+on:
+  push:
+    branches: [publish-v1.0.0]
+    paths: ['.github/workflows/publish-v1.yml']
+permissions:
+  contents: write
+concurrency:
+  group: publish-v1.0.0
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'risu-research/pypi-repair-reachability'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      BASE: 53e9c24d033c5f5ef4d3abd75c014c831bb24b47
+      ARCHIVE: pypi-repair-reachability-v1.0.0-PUBLIC.zip
+      ARCHIVE_SHA256: 50d6d367b6c69a6fa304daecf4ef356fa98adc7d8d43e9ca1ea5fc15c86acc38
+      TAG: v1.0.0
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13.5'
+      - name: Verify source archive and extract approved files
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "$ARCHIVE_SHA256  $ARCHIVE" | sha256sum -c -
+          python - <<'PY'
+          import os, pathlib, stat, zipfile, hashlib
+          dest = pathlib.Path(os.environ['RUNNER_TEMP']) / 'approved-release'
+          dest.mkdir()
+          with zipfile.ZipFile(os.environ['ARCHIVE']) as z:
+              assert z.testzip() is None
+              members = z.infolist()
+              assert len(members) == 42
+              assert len({m.filename for m in members}) == 42
+              for m in members:
+                  p = pathlib.PurePosixPath(m.filename)
+                  assert p.parts[0] == 'pypi-repair-reachability'
+                  assert len(p.parts) > 1 and '..' not in p.parts
+                  assert not p.is_absolute() and not m.is_dir()
+                  assert not stat.S_ISLNK(m.external_attr >> 16)
+                  rel = pathlib.Path(*p.parts[1:])
+                  assert '.git' not in rel.parts
+                  out = dest / rel
+                  out.parent.mkdir(parents=True, exist_ok=True)
+                  out.write_bytes(z.read(m))
+          expected = {}
+          for line in (dest/'SHA256SUMS.txt').read_text().splitlines():
+              h, n = line.split('  ', 1)
+              assert n not in expected
+              expected[n] = h
+          actual = {p.relative_to(dest).as_posix() for p in dest.rglob('*') if p.is_file()}
+          assert actual == set(expected) | {'SHA256SUMS.txt'}
+          for n,h in expected.items():
+              assert hashlib.sha256((dest/n).read_bytes()).hexdigest() == h, n
+          print('PASS: all 42 approved files verified')
+          PY
+      - name: Reproduce and verify paper results
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/approved-release"
+          python -m pip install -r requirements.txt
+          python -B code/verify_integrity.py
+          python -B code/run_all.py --output "$RUNNER_TEMP/replay"
+      - name: Publish verified source tree and release
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin main --tags
+          test "$(git rev-parse origin/main)" = "$BASE"
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG"; then
+            echo "Tag already exists; refusing to overwrite"
+            exit 1
+          fi
+          git switch --detach "$BASE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git config core.autocrlf false
+          git rm -- "$ARCHIVE"
+          cp -a "$RUNNER_TEMP/approved-release/." .
+          git add --all
+          git commit -m "Publish research data and verification artifacts"
+          python - <<'PY'
+          import os,pathlib,subprocess
+          root=pathlib.Path(os.environ['RUNNER_TEMP'])/'approved-release'
+          names=subprocess.check_output(['git','ls-tree','-r','--name-only','-z','HEAD']).decode().strip('\0').split('\0')
+          assert set(names)=={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
+          for n in names:
+              assert subprocess.check_output(['git','show','HEAD:'+n])==(root/n).read_bytes(),n
+          print('PASS: committed tree exactly matches approved package')
+          PY
+          commit=$(git rev-parse HEAD)
+          git push origin HEAD:refs/heads/main
+          test "$(git ls-remote origin refs/heads/main | cut -f1)" = "$commit"
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --target "$commit" --title "Runtime Reachability of Security Repairs in PyPI v1.0.0" --notes "Initial release of the research data and verification artifacts. Includes the original reconstruction program, archived repair events, frozen release metadata and offline verification programs for the reported results."
+          gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json url,tagName,targetCommitish,isDraft,isPrerelease
