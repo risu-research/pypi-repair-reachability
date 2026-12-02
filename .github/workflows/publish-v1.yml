@@ -11,7 +11,7 @@ concurrency:
 jobs:
   publish:
     if: github.repository == 'risu-research/pypi-repair-reachability'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       BASE: 53e9c24d033c5f5ef4d3abd75c014c831bb24b47
